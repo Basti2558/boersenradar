@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081018">
+  <meta name="description" content="BörsenRadar – persönliche Beobachtung auffälliger Aktien-Kursverluste.">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>BörsenRadar – Aktienalarme</title>
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a href="./" class="brand" aria-label="BörsenRadar Startseite">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h7l4-11 5 16 4-11h6" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        <span>Börsen<span class="brand-accent">Radar</span><small>MARKTBEOBACHTUNG</small></span>
+      </a>
+      <div class="header-right"><span class="live-indicator"><i></i><span id="status-text">Noch nicht gestartet</span></span><button class="btn-secondary" id="refresh" title="Neue Daten laden"><span class="refresh-symbol">↻</span><span>Aktualisieren</span></button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> DEIN PERSÖNLICHER MARKT-SCANNER</div>
+          <h1>Kursstürze erkennen.<br><em>Chancen prüfen.</em></h1>
+          <p>Wir beobachten deine Watchlist. Bei außergewöhnlichen Verlusten bekommst du eine Nachricht – bevor du investierst, prüfst du die Hintergründe.</p>
+          <div class="hero-footer"><span class="hero-dot"></span> <span id="updated">Noch keine Kursprüfung</span><span class="bullet">•</span><span>Keine automatischen Käufe</span></div>
+        </div>
+        <div class="hero-graphic" aria-hidden="true"><div class="graph-grid"></div><svg viewBox="0 0 350 170" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68dfba" stop-opacity=".32"/><stop offset="1" stop-color="#68dfba" stop-opacity="0"/></linearGradient></defs><path d="M0 38L35 48L68 36L98 63L134 55L157 94L184 104L218 75L243 97L275 67L302 62L329 35L350 45V170H0Z" fill="url(#g)"/><path d="M0 38L35 48L68 36L98 63L134 55L157 94L184 104L218 75L243 97L275 67L302 62L329 35L350 45" fill="none" stroke="#72e1bb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="329" cy="35" r="6" fill="#a5ffe1"/><circle cx="329" cy="35" r="15" fill="#72e1bb" fill-opacity=".12"/></svg><span class="graphic-tag">MARKET SCAN / 30 MIN</span></div>
+      </section>
+      <section class="stats-grid" aria-label="Übersicht">
+        <div class="stat"><span class="stat-title">Überwachte Aktien</span><strong id="count-all">—</strong><span class="stat-sub">Konfigurierte Watchlist</span></div>
+        <div class="stat featured"><span class="stat-title">Starke Rückgänge</span><strong id="count-drops">—</strong><span class="stat-sub">Unter deinem Grenzwert</span></div>
+        <div class="stat"><span class="stat-title">Alarmgrenze</span><strong id="threshold">−15 %</strong><span class="stat-sub">Veränderung zum Vortag</span></div>
+        <div class="stat"><span class="stat-title">Gesendete Alarme</span><strong id="count-alerts">—</strong><span class="stat-sub">In den letzten 30 Tagen</span></div>
+      </section>
+      <div id="notice" class="notice" role="status"><span>ⓘ</span><div><b>Einrichtung erforderlich</b><p>Verbinde das Programm mit GitHub Actions und Telegram. Zum Kennenlernen kannst du die Beispielansicht öffnen.</p></div><button id="demo-btn" class="inline-action">Demo ansehen</button></div>
+      <section class="content-area">
+        <div class="section-heading"><div><div class="eyebrow">MARKTÜBERSICHT</div><h2>Aktien im Blick</h2><p id="watchlist-info">Die auffälligsten Kursbewegungen deiner Watchlist</p></div><div class="tools"><label class="search-wrap"><span>⌕</span><input type="search" id="search" placeholder="Aktie suchen …" aria-label="Aktie suchen"></label><select id="sort" aria-label="Sortierung"><option value="drop">Größter Rückgang</option><option value="name">Name A–Z</option><option value="rise">Größter Anstieg</option></select></div></div>
+        <div class="filters"><button class="chip active" data-filter="all">Alle Aktien</button><button class="chip" data-filter="drops">Starke Einbrüche <span class="chip-count" id="filter-count">0</span></button><button class="chip" data-filter="favorites">★ Merkliste</button><span class="data-hint" id="data-source">Kurse können verzögert sein</span></div>
+        <div id="stock-list" class="stock-list"><div class="empty-state"><div class="empty-icon">⌁</div><h3>Warte auf die erste Kursprüfung</h3><p>Nach der Einrichtung erscheinen hier deine beobachteten Aktien.</p></div></div>
+      </section>
+      <section class="bottom-grid"><div class="panel"><div class="panel-top"><span class="panel-icon">◷</span><div><h3>Letzte Benachrichtigungen</h3><p>Ein Alarm pro Aktie und Handelstag</p></div></div><div id="alert-feed" class="alert-feed"><p class="muted">Noch keine versendeten Alarme.</p></div></div><div class="panel guidance"><div class="panel-top"><span class="panel-icon">⌘</span><div><h3>Vor einem Kauf prüfen</h3><p>Ein Kurssturz ist kein automatisches Kaufsignal.</p></div></div><div class="guidance-items"><div><span>01</span><p>Was ist der <b>konkrete Grund</b> für den Rückgang?</p></div><div><span>02</span><p>Ist das Problem <b>vorübergehend oder dauerhaft</b>?</p></div><div><span>03</span><p>Wie viel könntest du verlieren, wenn die Aktie <b>weiter fällt</b>?</p></div></div></div></section>
+    </main>
+    <footer><span>BörsenRadar · persönliches Lernprojekt</span><span>Keine Anlageberatung · Kurse ggf. verzögert · Kein Echtzeitversprechen</span></footer>
+  </div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

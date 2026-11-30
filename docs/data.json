@@ -1,0 +1,10 @@
+{
+  "status": "setup",
+  "updated_at": null,
+  "threshold_percent": -15,
+  "source": "Yahoo Finance (via yfinance)",
+  "quotes": [],
+  "recent_alerts": [],
+  "errors": [],
+  "watchlist_count": 35
+}
